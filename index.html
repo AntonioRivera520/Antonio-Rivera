@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"><meta charset="utf-8">
 <!--
 MIT License
 
@@ -24,7 +24,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downfield • NFL prop research</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff3f1;color:#132c2b;font:16px/1.5 system-ui}main,header>div{max-width:1160px;margin:auto;padding:24px}header{background:#073a36;color:white;border-bottom:5px solid #bafa75}h1{font-size:clamp(32px,6vw,56px);margin:5px 0;letter-spacing:-2px}h2{margin:0 0 14px;font-size:21px}small,.hint{color:#476161;font-size:14px}header b{color:#c0fc86;font-size:13px;letter-spacing:2px}section{background:white;border:1px solid #d6e1dc;border-radius:15px;padding:20px;margin-bottom:18px;overflow:auto}.row{display:flex;align-items:end;flex-wrap:wrap;gap:12px}label{font-size:13px;font-weight:650;display:grid;gap:5px}select,input,button{padding:11px;border:1px solid #aac1bd;border-radius:8px;background:white;font:inherit;font-size:15px;color:inherit;max-width:100%}button{cursor:pointer;background:#086153;color:white;font-weight:bold;border-color:transparent}button:hover{background:#10473f}button:disabled{opacity:.5;cursor:wait}input[type=number]{width:105px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:11px;border-bottom:1px solid #e3ebe7}th{background:#eaf3ee;font-size:12px}td:first-child,th:first-child{text-align:left}td button{padding:3px 9px}progress{width:100%;accent-color:#147663}summary{cursor:pointer;font-weight:600}#notice,#warn{color:#924112}p{margin:10px 0}#metric{font-size:19px;font-weight:650;color:#075745}a{color:#075745}
@@ -112,13 +112,13 @@ $('season').value=$('season').max=now.getFullYear()-(now.getMonth()<6?1:0)
 for(let i=1;i<=18;i++) $('week').add(new Option('Week '+i,i))
 let games=[], roster=[], slate={}, picks=[]
 async function api(path){
- const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/'+path,{signal:AbortSignal.timeout(18000),cache:'no-store'})
+ const res=await fetch((location.hostname==='127.0.0.1'?'/espn/':'https://site.api.espn.com/apis/site/v2/sports/football/nfl/')+path,{signal:AbortSignal.timeout(60000),cache:'no-store'})
  if(!res.ok) throw Error('ESPN HTTP '+res.status)
  return res.json()
 }
 async function pool(items,job){
  let index=0
- await Promise.all(Array.from({length:3},async()=>{while(index<items.length) await job(items[index++])}))
+ await Promise.all(Array.from({length:2},async()=>{while(index<items.length) await job(items[index++])}))
 }
 async function load(force){
  const year=+$('season').value, chosen=+$('week').value
@@ -183,7 +183,7 @@ async function load(force){
   teamChange();draw()
  }catch(err){$('status').textContent=err.message}
  finally{
-  if(gaps.length)$('warn').textContent='Partial data. Missing '+gaps.join(', ')+'. Refresh to retry.'
+  if(gaps.length)$('warn').textContent='Partial data. Missing '+gaps.join(', ')+'. If the browser blocks ESPN, run Downfield.exe and use the page it opens.'
   controls.forEach(id=>$(id).disabled=false)
   $('progress').hidden=true
  }
