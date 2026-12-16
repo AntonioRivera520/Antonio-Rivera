@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2024 Jaret Priddy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downfield • NFL prop research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f1;color:#132c2b;font:16px/1.5 system-ui}main,header>div{max-width:1160px;margin:auto;padding:24px}header{background:#073a36;color:white;border-bottom:5px solid #bafa75}h1{font-size:clamp(32px,6vw,56px);margin:5px 0;letter-spacing:-2px}h2{margin:0 0 14px;font-size:21px}small,.hint{color:#476161;font-size:14px}header b{color:#c0fc86;font-size:13px;letter-spacing:2px}section{background:white;border:1px solid #d6e1dc;border-radius:15px;padding:20px;margin-bottom:18px;overflow:auto}.row{display:flex;align-items:end;flex-wrap:wrap;gap:12px}label{font-size:13px;font-weight:650;display:grid;gap:5px}select,input,button{padding:11px;border:1px solid #aac1bd;border-radius:8px;background:white;font:inherit;font-size:15px;color:inherit;max-width:100%}button{cursor:pointer;background:#086153;color:white;font-weight:bold;border-color:transparent}button:hover{background:#10473f}button:disabled{opacity:.5;cursor:wait}input[type=number]{width:105px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:11px;border-bottom:1px solid #e3ebe7}th{background:#eaf3ee;font-size:12px}td:first-child,th:first-child{text-align:left}td button{padding:3px 9px}progress{width:100%;accent-color:#147663}summary{cursor:pointer;font-weight:600}#notice,#warn{color:#924112}p{margin:10px 0}#metric{font-size:19px;font-weight:650;color:#075745}a{color:#075745}
+</style>
+<header><div><b>NFL &nbsp; / &nbsp; REGULAR SEASON</b><h1>Downfield</h1>Player props &amp; team matchups · ESPN game logs</div></header>
+<main>
+<section><div class="row">
+<label>Season<input type="number" id="season" min="2021" required></label>
+<label>Matchup week<select id="week"><option value="0">Next scheduled</option></select></label>
+<button id="load">Load ESPN data</button><button id="refresh">Refresh box scores</button></div>
+<p id="status" role="status">Choose a week to research. Only earlier completed weeks count toward results.</p>
+<progress id="progress" hidden></progress><div id="warn"></div></section>
+<div id="research" hidden>
+<section><h2>Explore a matchup</h2><div class="row">
+<label>Offense vs defense<select id="team"></select></label>
+<label>Player<select id="player"></select></label>
+<label>Market<select id="market"></select></label>
+<label>Line<input type="number" id="line" step="any" placeholder="e.g. 54.5"></label>
+<button id="add">Add to board</button></div>
+<p id="metric"></p><div id="logs"></div><p class="hint">Newest first. Only games with a reported value count. Missing rows can include zero-opportunity games and may inflate averages.</p>
+<div id="context"></div></section>
+<section><h2>Prop board</h2><div class="row"><label>Sample<select id="window"><option value="18">Season to date</option><option value="3">Last 3</option><option value="5">Last 5</option><option value="10">Last 10</option></select></label>
+<label>Import CSV<input type="file" id="file" accept=".csv"></label><button id="clear">Clear board</button></div>
+<p class="hint">CSV columns in order &nbsp; <code>team,player,market,line</code> · Use the names above, one prop per row, no embedded commas.</p>
+<p role="alert" id="notice"></p><div id="board"></div>
+<p class="hint">O / U / P counts overs, unders and pushes. Over % excludes pushes. Fewer than five decisions are flagged. Historical frequencies do not predict the next game.</p></section></div>
+<small>Independent research tool · <a href="https://www.espn.com/nfl/scoreboard">ESPN NFL</a> · Verify rosters, injuries and lines before interpreting results. Player teams reflect last observed appearances. Reloading clears the board. Based on <a href="https://github.com/jaretpr/NFL_Stats_Props_Analyzer">Jaret Priddy’s NFL Stats and Props Analyzer</a>.</small>
+</main><script>
+const markets = {
+ passing:{'C/ATT':'Completions/Attempts',YDS:'Passing yards',TD:'Passing TDs',INT:'Passing interceptions'},
+ rushing:{CAR:'Carries',YDS:'Rushing yards',TD:'Rushing TDs',LONG:'Longest rush'},
+ receiving:{REC:'Receptions',YDS:'Receiving yards',TD:'Receiving TDs',LONG:'Longest reception',TGTS:'Targets'}
+}
+const num = x => /^-?\d+(\.\d+)?$/.test(String(x).trim()) ? Number(x) : null
+function parseGame(data,event,week){
+ const comp=event.competitions[0].competitors
+ const box=data.boxscore
+ if(!data.header?.competitions?.[0]?.status?.type?.completed ||
+    box?.teams?.length!==2 || box?.players?.length!==2) throw Error('Incomplete box score')
+ return box.teams.map(t=>{
+  const team=t.team.abbreviation, opp=comp.find(c=>c.team.abbreviation!==team).team.abbreviation
+  const stats=Object.fromEntries(t.statistics.map(s=>[s.name,num(s.displayValue)]))
+  const players={}
+  const side=box.players.find(p=>p.team.id===t.team.id)
+  for(const group of side.statistics){
+   const map=markets[group.name]
+   if(!map) continue
+   for(const row of group.athletes){
+    const a=row.athlete
+    if(!a?.id || row.didNotPlay) continue
+    const p=players[a.id]??={id:a.id,name:a.displayName,values:{}}
+    group.labels.forEach((key,i)=>{
+     const label=map[key], v=row.stats[i]
+     if(!label) return
+     if(key==='C/ATT'){
+      const m=String(v).match(/^(\d+)\s*[/-]\s*(\d+)$/)
+      if(m){p.values.Completions=+m[1];p.values.Attempts=+m[2]}
+     } else if(num(v)!==null) p.values[label]=num(v)
+    })
+   }
+  }
+  if(!Object.keys(players).length || stats.totalYards==null) throw Error('Missing stats')
+  return {team,opp,week,date:event.date,stats,players}
+ })
+}
+function grade(values,line){
+ const over=values.filter(v=>v>line).length, under=values.filter(v=>v<line).length
+ const sorted=[...values].sort((a,b)=>a-b), n=values.length
+ return {over,under,push:n-over-under,rate:over+under?over/(over+under):null,
+ mean:n?values.reduce((a,b)=>a+b,0)/n:null,
+ median:n?(sorted[Math.floor(n/2)]+sorted[Math.floor((n-1)/2)])/2:null}
+}
+function csvRows(raw){
+ return raw.trim().split(/\r?\n/).filter(s=>s.trim()).map((s,i)=>{
+  const cols=s.split(',').map(x=>x.trim().replace(/^"|"$/g,''))
+  if(!i && cols.join(',').toLowerCase()==='team,player,market,line') return null
+  const [team,name,market,line]=cols
+  if(cols.length!==4 || !team || !name || !market || num(line)===null) throw Error('Invalid CSV row '+(i+1))
+  return {team:team.toUpperCase(),name,market,line:+line}
+ }).filter(Boolean)
+}
+const $=id=>document.getElementById(id)
+const now=new Date()
+$('season').value=$('season').max=now.getFullYear()-(now.getMonth()<6?1:0)
+for(let i=1;i<=18;i++) $('week').add(new Option('Week '+i,i))
+let games=[], roster=[], slate={}, picks=[]
+async function api(path){
+ const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/'+path,{signal:AbortSignal.timeout(18000),cache:'no-store'})
+ if(!res.ok) throw Error('ESPN HTTP '+res.status)
+ return res.json()
+}
+async function pool(items,job){
+ let index=0
+ await Promise.all(Array.from({length:3},async()=>{while(index<items.length) await job(items[index++])}))
+}
+async function load(force){
+ const year=+$('season').value, chosen=+$('week').value
+ if(!$('season').reportValidity())return
+ const controls=['season','week','load','refresh']
+ controls.forEach(id=>$(id).disabled=true)
+ $('research').hidden=true
+ $('progress').hidden=false
+ $('progress').removeAttribute('value')
+ $('status').textContent='Reading ESPN schedules…'
+ $('warn').textContent=$('notice').textContent=$('line').value=$('file').value=''
+ games=[];roster=[];slate={};picks=[]
+ const gaps=[],events=[]
+ try{
+  await pool(Array.from({length:chosen||18},(_,i)=>i+1),async w=>{
+   try{
+    const s=await api('scoreboard?dates='+year+'&seasontype=2&week='+w)
+    if(!s.events?.length)throw Error()
+    for(const e of s.events){
+     if(+e.season.year!==year||+e.season.type!==2||+(e.week?.number??s.week?.number)!==w)throw Error()
+     events.push({e,w})
+    }
+   }catch{gaps.push('schedule W'+w)}
+  })
+  events.sort((a,b)=>Date.parse(a.e.date)-Date.parse(b.e.date))
+  const target=chosen||events.find(({e})=>e.status.type.state==='pre'&&Date.parse(e.date)>Date.now())?.w
+  if(!target)throw Error('No upcoming regular-season game found. Select a matchup week manually.')
+  for(const {e,w} of events.filter(x=>x.w===target)){
+   const [a,b]=e.competitions[0].competitors.map(c=>c.team.abbreviation)
+   const info={date:e.date,started:e.status.type.state!=='pre' || Date.parse(e.date)<=Date.now()}
+   slate[a]={...info,opp:b};slate[b]={...info,opp:a}
+  }
+  if(!Object.keys(slate).length)throw Error('No schedule available for week '+target)
+  const history=events.filter(({w,e})=>w<target && e.status.type.completed)
+  $('progress').max=history.length||1
+  let done=0
+  await pool(history,async({e,w})=>{
+   const key='downfield-v1-'+year+'-'+e.id
+   try{
+    let rows
+    if(!force)try{rows=JSON.parse(localStorage.getItem(key))}catch{}
+    if(!rows){
+     rows=parseGame(await api('summary?event='+e.id),e,w)
+     try{localStorage.setItem(key,JSON.stringify(rows))}catch{}
+    }
+    games.push(...rows)
+   }catch{gaps.push('W'+w+' '+e.shortName)}
+   $('progress').value=++done
+   $('status').textContent='Checking completed games · '+done+' / '+history.length
+  })
+  games.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+  const people=new Map()
+  for(const g of games)for(const p of Object.values(g.players)){
+   if(!people.has(p.id))people.set(p.id,{id:p.id,name:p.name,team:g.team,markets:new Set()})
+   for(const k of Object.keys(p.values)) people.get(p.id).markets.add(k)
+  }
+  roster=[...people.values()].filter(p=>slate[p.team]&&p.markets.size).sort((a,b)=>a.name.localeCompare(b.name))
+  $('status').textContent=year+' · Week '+target+' · '+games.length/2+' of '+history.length+' known prior finals loaded · '+roster.length+' players on scheduled teams'
+  if(!roster.length)throw Error('No earlier player data available. Week 1 has no current-season history. Try another week or refresh.')
+  options('team',Object.keys(slate).sort().filter(t=>roster.some(p=>p.team===t)).map(t=>[t,t+' vs '+slate[t].opp+(slate[t].started?' · started':'')]))
+  $('research').hidden=false
+  teamChange();draw()
+ }catch(err){$('status').textContent=err.message}
+ finally{
+  if(gaps.length)$('warn').textContent='Partial data. Missing '+gaps.join(', ')+'. Refresh to retry.'
+  controls.forEach(id=>$(id).disabled=false)
+  $('progress').hidden=true
+ }
+}
+function options(id,rows){$(id).replaceChildren(...rows.map(([v,t])=>new Option(t,v)))}
+function teamChange(){
+ options('player',roster.filter(p=>p.team===$('team').value).map(p=>[p.id,p.name]))
+ playerChange()
+}
+function playerChange(){
+ const p=roster.find(x=>x.id===$('player').value)
+ options('market',[...p.markets].sort().map(m=>[m,m]))
+ $('line').value='';preview()
+}
+function table(id,headers,rows){
+ const el=document.createElement('table')
+ for(const [i,row] of [headers,...rows].entries()){
+  const tr=el.insertRow()
+  for(const x of row){
+   const c=document.createElement(i?'td':'th')
+   if(x instanceof Node)c.append(x);else c.textContent=x??'—'
+   tr.append(c)
+  }
+ }
+ $(id).replaceChildren(el)
+}
+const fmt=n=>n==null?'—':n.toFixed(1)
+const log=(id,m)=>games.filter(g=>g.players[id]?.values[m]!=null)
+function preview(){
+ const t=$('team').value, id=$('player').value,m=$('market').value
+ const logs=log(id,m),v=logs.map(g=>g.players[id].values[m])
+ const {mean,median}=grade(v,0)
+ $('metric').textContent=m+' · Mean '+fmt(mean)+' · Median '+fmt(median)+' · '+v.length+' games'
+ table('logs',['Week',...logs.map(g=>'W'+g.week)],[
+ ['Matchup',...logs.map(g=>g.team+' vs '+g.opp)],[m,...v]])
+ const opp=slate[t].opp
+ const keys=['totalYards','netPassingYards','rushingYards','totalOffensivePlays','turnovers']
+ table('context',['Per game','Games','Total yds','Net pass','Rush','Plays','Turnovers'],[true,false].map(off=>{
+  const rows=games.filter(g=>off?g.team===t:g.opp===opp)
+  return [off?t+' offense':opp+' allowed',rows.length,...keys.map(k=>fmt(grade(rows.map(g=>g.stats[k]).filter(x=>x!=null),0).mean))]
+ }))
+}
+function add(p,market,line){
+ if(!p || !p.markets.has(market)||line===null)throw Error('Check player, market and line.')
+ if(!picks.some(x=>x.p.id===p.id&&x.market===market&&x.line===line))picks.push({p,market,line})
+}
+function draw(){
+ table('board',['Player','Game','Market','Line','N','Mean','Median','O / U / P','Over %',''],picks.map(({p,market,line},i)=>{
+  const v=log(p.id,market).slice(0,+$('window').value).map(g=>g.players[p.id].values[market])
+  const s=grade(v,line),b=document.createElement('button')
+  b.textContent='Remove';b.onclick=()=>{picks.splice(i,1);draw()}
+  return [p.name,p.team+' vs '+slate[p.team].opp+(slate[p.team].started?' · started':''),market,line,v.length,fmt(s.mean),fmt(s.median),[s.over,s.under,s.push].join(' / '),(s.rate==null?'—':fmt(s.rate*100)+'%')+(s.over+s.under<5?' · small sample':''),b]
+ }))
+}
+$('load').onclick=()=>load(false)
+$('refresh').onclick=()=>load(true)
+$('week').onchange=$('season').oninput=()=>{$('research').hidden=true;$('status').textContent='Load ESPN data to update the selected matchup.'}
+$('team').onchange=teamChange
+$('player').onchange=playerChange
+$('market').onchange=()=>{$('line').value='';preview()}
+$('window').onchange=draw
+$('clear').onclick=()=>{picks=[];draw();$('notice').textContent=''}
+$('add').onclick=()=>{
+ try{add(roster.find(p=>p.id===$('player').value),$('market').value,num($('line').value));draw();$('notice').textContent=''}
+ catch(e){$('notice').textContent=e.message}
+}
+$('file').onchange=async e=>{
+ try{
+  const skipped=[]
+  for(const row of csvRows(await e.target.files[0].text())){
+   const matches=roster.filter(p=>p.team===row.team&&p.name.toLowerCase()===row.name.toLowerCase())
+   const m=matches.length===1&&[...matches[0].markets].find(k=>k.toLowerCase()===row.market.toLowerCase())
+   if(!m) skipped.push(row.name+' / '+row.market)
+   else add(matches[0],m,row.line)
+  }
+  draw();$('notice').textContent=skipped.length?'Skipped unmatched or ambiguous rows · '+skipped.join(', '):'Import complete.'
+ }catch(err){$('notice').textContent=err.message}
+ e.target.value=''
+}
+</script></html>
