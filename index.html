@@ -38,6 +38,11 @@ SOFTWARE.
 <p id="status" role="status">Choose a week to research. Only earlier completed weeks count toward results.</p>
 <progress id="progress" hidden></progress><div id="warn"></div></section>
 <div id="research" hidden>
+<section><div class="row"><h2>Current consensus · shortlist</h2><button id="sync">Refresh lines</button></div>
+<p id="feed" role="status"></p><div id="rank"></div>
+<p class="hint">Source · <a href="https://www.bettingpros.com/nfl/props/over-under-trends/">BettingPros</a> public first page. Consensus American prices, not book quotes. Confirm line, price and player availability. Review adds the line to your manual board. Existing board entries do not track changes.</p>
+<details><summary>How players qualify</summary><p>At least 8 decisions, 60% hits, 3 of last 5, positive average margin and historical rate above the listed break-even. Minimum price −350. Propdesk floors and 60% of season median apply to winning thresholds. Sorted by active streak then season rate. Pushes break streaks. Missing stat rows are omitted. A player must have reported this stat in the team's latest game and have no injury flag in the feed. Historical screening can overstate performance. No estimated win probability or guaranteed edge.</p></details>
+<details><summary>All matched lines</summary><div id="offers"></div></details></section>
 <section><h2>Explore a matchup</h2><div class="row">
 <label>Offense vs defense<select id="team"></select></label>
 <label>Player<select id="player"></select></label>
@@ -125,7 +130,7 @@ async function load(force){
  if(!$('season').reportValidity())return
  const controls=['season','week','load','refresh']
  controls.forEach(id=>$(id).disabled=true)
- $('research').hidden=true
+ feedArgs=null;resetLines('');$('research').hidden=true
  $('progress').hidden=false
  $('progress').removeAttribute('value')
  $('status').textContent='Reading ESPN schedules…'
@@ -181,6 +186,7 @@ async function load(force){
   options('team',Object.keys(slate).sort().filter(t=>roster.some(p=>p.team===t)).map(t=>[t,t+' vs '+slate[t].opp+(slate[t].started?' · started':'')]))
   $('research').hidden=false
   teamChange();draw()
+  feedArgs=[year,target,gaps.length];await refreshLines()
  }catch(err){$('status').textContent=err.message}
  finally{
   if(gaps.length)$('warn').textContent='Partial data. Missing '+gaps.join(', ')+'. If the browser blocks ESPN, run Downfield.exe and use the page it opens.'
@@ -263,4 +269,89 @@ $('file').onchange=async e=>{
  }catch(err){$('notice').textContent=err.message}
  e.target.value=''
 }
+const floors={100:['Completions',15],102:['Passing TDs',1],103:['Passing yards',175],104:['Receptions',3],105:['Receiving yards',20],106:['Carries',10],107:['Rushing yards',30],333:['Attempts',20]}
+const cleanName=s=>String(s).toLowerCase().replace(/\s+(jr\.?|sr\.?|ii|iii|iv)$/,'').replace(/[^a-z]/g,'')
+function evaluate(v,line,side,price,min){
+ const s=grade(v,line),sign=side==='over'?1:-1
+ const delta=v.map(x=>sign*(x-line)), n=s.over+s.under
+ const wins=delta.filter(d=>d>0).length, recent=delta.slice(0,5).filter(d=>d>0).length
+ const streak=delta.findIndex(d=>d<=0)
+ const threshold=side==='over'?Math.floor(line)+1:Math.ceil(line)-1
+ if(n<8 || threshold<Math.max(min,s.median*.6) || !Number.isFinite(price) || Math.abs(price)<100 || price< -350)return null
+ const implied=price<0?-price/(100-price):100/(price+100)
+ const margin=grade(delta,0).mean, rate=wins/n
+ if(recent<3||rate<.60||rate<=implied||margin<=0)return null
+ return {streak:streak<0?v.length:streak,rate,wins,n,recent,margin,implied,price,side}
+}
+function screen(feed,year,week,gaps){
+ if(gaps)throw Error("Incomplete ESPN history. Refresh box scores first.")
+ const q=feed.initialPropsResponse
+ if(+feed.pbcsSeason!==year||+feed.pbcsWeek!==week)throw Error('No current lines for that season and week.')
+ if(!Number.isFinite(q.ts)||Date.now()-q.ts*1000>1800000||q.ts*1000-Date.now()>120000)throw Error('Snapshot older than 30 minutes or invalid. Refresh lines.')
+ let matched=0
+ const results=[],all=[],seen=new Set()
+ for(const row of q.props){
+  const e=feed.events.find(x=>x.id===row.event_id),spec=floors[row.market_id]
+  const t=row.participant?.player?.team,game=slate[t]
+  if(!spec||!game||game.started||!(Date.parse(game.date)>Date.now())||e?.status!=='scheduled'||![e.home,e.visitor].includes(t)||![e.home,e.visitor].includes(game.opp))continue
+  const [market,min]=spec
+  const people=roster.filter(p=>p.team===t&&cleanName(p.name)===cleanName(row.participant.name))
+  if(people.length!==1||!people[0].markets.has(market))continue
+  const p=people[0], line=num(row.over?.consensus_line)
+  if(line===null||line!==num(row.under?.consensus_line))continue
+  const key=[p.id,market,line].join('|')
+  if(seen.has(key))continue
+  seen.add(key);matched++
+  const logs=log(p.id,market), v=logs.map(g=>g.players[p.id].values[market])
+  const latest=games.find(g=>g.team===t)
+  const allowed=!row.participant.player.injury_status && latest && logs[0]===latest
+  const item={p,market,line,over:num(row.over.consensus_odds),under:num(row.under.consensus_odds)}
+  all.push(item)
+  if(allowed)for(const side of ['over','under']){
+   const rank=evaluate(v,line,side,item[side],min)
+   if(rank)results.push({...item,...rank})
+  }
+ }
+ results.sort((a,b)=>b.streak-a.streak||b.rate-a.rate||b.recent-a.recent)
+ return {results,all,matched,q}
+}
+let feedArgs,expiry
+function lineTable(id,list,ranked){
+ table(id,['Player','Matchup','Market',...(ranked?['Side','Odds','Season','Last 5','Streak','Avg margin','Break-even']:['Line','Over','Under']),''],list.map(x=>{
+  const b=document.createElement('button')
+  b.textContent='Review'
+  b.onclick=()=>{
+   if(Date.now()>=Date.parse(slate[x.p.team].date))return resetLines('Game started. Refresh lines.')
+   $('team').value=x.p.team;teamChange();$('player').value=x.p.id;playerChange()
+   $('market').value=x.market;preview();$('line').value=x.line
+   add(x.p,x.market,x.line);draw();$('metric').scrollIntoView({block:'center'})
+  }
+  return [x.p.name,x.p.team+' vs '+slate[x.p.team].opp,x.market,...(ranked?[x.side+' '+x.line,x.price,x.wins+'/'+x.n,x.recent+'/5',x.streak,'+'+fmt(x.margin),fmt(100*x.implied)+'%']:[x.line,x.over,x.under]),b]
+ }))
+}
+function resetLines(message){
+ clearTimeout(expiry)
+ $('rank').replaceChildren();$('offers').replaceChildren();$('feed').textContent=message
+}
+async function refreshLines(){
+ const args=feedArgs
+ if(!args)return
+ resetLines('Checking BettingPros…')
+ $('sync').disabled=true
+ try{
+  const res=await fetch('/lines',{cache:'no-store',signal:AbortSignal.timeout(30000)})
+  if(!res.ok)throw Error('Consensus feed unavailable.')
+  const feed=await res.json()
+  if(args!==feedArgs)return
+  const {results,all,matched,q}=screen(feed,...args)
+  $('feed').textContent=new Date(q.ts*1000).toLocaleString()+' · '+q.props.length+' of '+q._pagination.total_items+' published props checked · '+matched+' matched · '+results.length+' qualify'
+  if(results.length)lineTable('rank',results,true)
+  else $('rank').textContent='No qualifying props in this snapshot.'
+  lineTable('offers',all,false)
+  const until=Math.min(q.ts*1000+1800000,...all.map(x=>Date.parse(slate[x.p.team].date)))
+  expiry=setTimeout(()=>resetLines('Snapshot expired or a game started. Refresh lines.'),Math.max(0,until-Date.now()))
+ }catch(err){if(args===feedArgs)resetLines(err.message+' Manual lines remain available.')}
+ finally{if(args===feedArgs)$('sync').disabled=false}
+}
+$('sync').onclick=refreshLines
 </script></html>

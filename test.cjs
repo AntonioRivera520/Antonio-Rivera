@@ -29,6 +29,15 @@ const event={competitions:[{competitors:teams}],date:'2026-09-10',season:{year:2
 const data={header:{competitions:[{status:event.status}]},boxscore:{teams:teams.map(t=>({...t,statistics:[{name:'totalYards',displayValue:'300'}]})),players:teams.map((t,i)=>({...t,statistics:[{name:'passing',labels:['C/ATT','YDS','INT'],athletes:[{athlete:{id:String(i),displayName:i?'Other':'Drake Maye'},stats:['23/33','178','3']}]},{name:'rushing',labels:['CAR','YDS','LONG'],athletes:[{athlete:{id:String(i),displayName:i?'Other':'Drake Maye'},stats:['2','-1','0']}]}]}))}}
 const runTests = async () => {
 const assert=(v,msg)=>{if(!v) throw Error(msg)}
+const logSample=[45,46,47,48,49,50,51,52,53]
+assert(evaluate(logSample,35.5,'over',-110,20).streak===9,'streak')
+assert(!evaluate(logSample,35.5,'over',-351,20),'price cutoff')
+assert(!evaluate(logSample,10.5,'over',-110,20),'floor')
+assert(!evaluate(logSample.slice(0,6),35.5,'over',-110,20),'small sample')
+assert(evaluate(logSample,60.5,'under',-110,20).wins===9,'under')
+let stale=false
+try{screen({pbcsSeason:2026,pbcsWeek:15,initialPropsResponse:{ts:1}},2026,15)}catch(err){stale=err.message.includes('Snapshot')}
+assert(stale,'stale')
 const rows=parseGame(data,event,1)
 const v=rows[0].players['0'].values
 assert(v.Completions===23&&v.Attempts===33&&v['Passing yards']===178&&v['Rushing yards']===-1&&v['Longest rush']===0&&rows[0].opp==='BUF','box score')
