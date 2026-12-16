@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!server.mjs
+!test.mjs
+!public/
+!public/index.html
+!public/stats.js

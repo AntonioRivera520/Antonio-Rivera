@@ -1,0 +1,335 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Propdesk | NFL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#172822;font:14px Arial}header{background:#102d26;color:white}main,nav{max-width:1220px;margin:auto;padding:0 4%}nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{height:72px;font-size:21px;letter-spacing:-1px}nav b:first-letter{color:#bdfa68}small,.muted{color:#64736e;font-size:12px;letter-spacing:0;line-height:1.65}button,select,input,textarea{border:1px solid #d9dfd9;border-radius:9px;padding:11px;background:white;color:inherit;font:inherit;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:#6e9886}.right{margin-left:auto}nav button,.dark{background:#20463a;border-color:#395a50;color:white}.lime{background:#c4fa78;color:#112d23;border:none;font-weight:bold}h1{font-size:36px;letter-spacing:-1.6px;margin:0}h2{letter-spacing:-.7px}main{padding-top:32px;padding-bottom:50px}#rail{display:flex;gap:10px;overflow:auto;padding:21px 0 14px;scrollbar-width:thin}#rail button{flex:none;width:154px;text-align:left;padding:14px;line-height:1.9}#rail b{display:block;font-size:16px}#rail .dark small{color:#c2d9cc}section,aside,dialog{background:white;border:1px solid #dfe5df;border-radius:15px;overflow:hidden}section{min-width:0}article{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;margin-top:18px;align-items:start}.bar{padding:15px}.row{display:grid;grid-template-columns:30px 1.35fr 1fr .65fr .65fr 18px;align-items:center;gap:8px;padding:17px 14px;border-top:1px solid #edf0ec;cursor:pointer}.row:hover,.chosen{background:#f1f8e8}.row b{display:block;margin-bottom:3px}.label{background:#f8faf7;color:#65736a;font:bold 10px Arial;letter-spacing:1px;cursor:auto}.star{font-size:20px;color:#71923f}.odds{font-weight:bold;color:#10624b}.tag{font:bold 10px Arial;letter-spacing:1.2px;color:#568076}.hero{background:#153e32;color:white;padding:21px;background-image:repeating-linear-gradient(110deg,transparent 0 48px,#ffffff08 49px 50px)}.hero .tag{color:#c5fa7b}.hero h2{margin:13px 0 7px}.pad{padding:19px;line-height:1.55}.pad p{margin:6px 0 16px}.bars{display:flex;gap:6px;margin:12px 0}.bars div{flex:1;text-align:center;padding:9px 0;border-radius:6px;background:#f8ded5}.bars .hit{background:#c6eea4}aside{position:sticky;top:8px;max-height:97vh;overflow:auto}dialog{width:min(440px,94%);padding:23px;overflow:auto}dialog::backdrop{background:#102d2677}dialog input,dialog textarea{display:block;width:100%;margin:7px 0 15px}a{color:#24684f}#q{width:160px}#watch.active{color:#c4fa78} @media(max-width:940px){article{display:flex;flex-direction:column}section,aside{width:100%}aside{position:static;max-height:none}h1{font-size:29px}}@media(max-width:600px){.row{grid-template-columns:20px 1.25fr 1fr .65fr 12px;font-size:12px;padding:14px 8px;gap:5px}.label{font-size:9px}.row>*:nth-child(5){display:none}nav{font-size:17px;gap:6px}nav button{font-size:12px}#q{width:100%}.bar>*{flex:auto}.bar{gap:5px;padding:9px}.bar select,.bar button{font-size:12px;padding:9px}main{padding-top:20px}}
+</style>
+<style>
+body{font:14px system-ui,sans-serif;background:#eef2f2;color:#172e34}nav,main{max-width:1400px;padding-inline:3.5%}header{background:#102e33}nav b{font-size:24px}h1{font-size:34px}article{grid-template-columns:minmax(0,1fr) 338px}section,aside{box-shadow:0 4px 14px #11373506;border-color:#d7e2df}.row{grid-template-columns:24px 1.25fr 1fr .55fr 1.15fr 55px;min-height:76px}.row.label{min-height:38px;padding-block:10px}.star{padding:0;border:none;background:transparent}.run{text-align:center;background:#eff2f3;color:#506465;padding:7px;border-radius:8px;font-size:16px}.run.on{color:#006451;background:#d3f5df}.chosen{box-shadow:inset 4px 0 #158260;background:#effbf5}.strip{display:flex;gap:2px;margin:4px 0}.strip i{font: bold 10px/17px system-ui;flex:1;max-width:18px;min-width:0;text-align:center;border-radius:4px}.yes{background:#afe7c8;color:#085d45}.no{background:#ffd4c3;color:#903a22}.push{background:#ddd}.suggest{background:linear-gradient(112deg,#112f36,#145249);color:white;border:0;padding:21px 24px}.suggest small{color:#c3ded6}.suggest h2{margin:0}.suggest summary{cursor:pointer;color:#ccdfd9;font-size:12px}.suggest button:disabled{opacity:.5;cursor:default}#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:15px 0}#picks button{text-align:left;background:#ffffff0d;border-color:#ffffff38;padding:13px 18px}#picks button:hover{background:#ffffff19}#picks b{display:block;font-size:17px;margin:4px 0}#picks .strip{margin:10px 0 4px}#picks strong{color:#ccfa93}#rail button{width:157px;padding:11px 15px}#rail b{font-size:15px}.hero{background-color:#11363b}.bar{gap:6px}#market{max-width:160px}#q{width:140px}.pad{overflow-wrap:anywhere}.bars div{font-size:12px}#slip:empty{display:none}
+@media(max-width:1080px){article{display:flex;flex-direction:column}aside,section{width:100%}aside{position:static;max-height:none}}
+@media(max-width:670px){.suggest{padding:16px}#picks{display:flex;overflow:auto;scroll-snap-type:x mandatory}#picks button{flex:0 0 85%;scroll-snap-align:start}.row{grid-template-columns:18px 1.25fr 1fr 43px 38px;gap:5px;font-size:12px;padding:12px 8px}.row>*:nth-child(5){display:none}.row.label{font-size:9px}.run{font-size:13px}.row small{font-size:10px}h1{font-size:26px}nav b{font-size:18px}#q{width:100%}#market{max-width:42%}#rail button{width:144px}.suggest h2{font-size:18px}}
+</style>
+<style>
+.run:not(.on){background:transparent}.compactRate{display:none}.formline strong{color:#104e42;font-size:13px}
+@media(max-width:670px){.compactRate{display:inline;font-size:11px}.row{grid-template-columns:18px 1.25fr 1fr 40px 54px}.row.label span:last-child{font-size:0}.row.label span:last-child:after{content:"RUN / %";font-size:9px}.run{padding:6px 0}}
+</style><style>
+.row{grid-template-columns:22px 1.15fr 1fr .5fr 1fr 50px 72px;gap:6px}
+.quick{font-size:12px;font-weight:700;background:#edf7ee;color:#14533e;padding:9px 2px}.added{background:#14533e;color:white}
+.avg{display:block;color:#117455;font-size:11px}.neg{color:#a34929}
+.testing{margin-top:12px}.testing summary,.marginBox summary{cursor:pointer;font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metrics div,.marginBox{border-radius:10px;background:#f0f6f3;padding:12px;font-size:12px}.metrics b{display:block;font-size:18px}.marginBox{margin-top:14px}.mrow{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;margin-top:6px}.mrow b{text-align:right}.axis{height:9px;background:linear-gradient(90deg,#dee9e5 49%,#688f83 49% 51%,#dee9e5 51%);position:relative}.axis i{position:absolute;height:100%;background:#299472;border-radius:2px}.weekrow,.trial{border-top:1px solid #e5ece8;padding:10px 0}.trial{font-size:13px;padding-left:12px}.testing input{max-width:100%}
+@media(max-width:760px){.row{grid-template-columns:18px 1.2fr 1fr 44px 50px 64px}.row>*:nth-child(5){display:none}.compactRate{display:inline;font-size:11px}.row.label span:nth-child(6){font-size:0}.row.label span:nth-child(6):after{content:"RUN / %";font-size:9px}.row.label span:last-child:after{content:none}.row.label span:last-child{font-size:9px}}
+@media(max-width:520px){.row{grid-template-columns:16px 1.1fr 1fr 36px 42px 53px;gap:3px;padding:10px 5px;font-size:11px;overflow-wrap:anywhere}.quick{font-size:10px}.metrics b{font-size:13px}.metrics div{padding:6px}.testing{padding:12px}}
+</style><style>
+[hidden]{display:none!important}.switcher{margin:16px 0}.scope{border-radius:15px;padding:20px 24px}.scope details{font-size:12px;color:#d2ece3;line-height:1.6}#coverage{font-size:13px;margin:7px 0}#meter{height:4px;background:#ffffff30;margin:14px 0}#meter i{height:100%;display:block;background:#c4fa78}
+.filters{margin-top:14px}.filters label{font-size:12px;color:#536661;font-weight:600}.filters select,.filters input:not([type=checkbox]){font-size:14px;display:block;color:#18332c;margin-top:6px;font-weight:400;max-width:174px;width:100%}.filters input[type=number]{width:84px!important}.filters>.flex:first-child{align-items:end}.filters input[type=checkbox]{accent-color:#136652}
+.statrow{display:grid;grid-template-columns:1.45fr 1.18fr 1.2fr .75fr .6fr 65px;align-items:center;gap:9px;padding:15px;border-top:1px solid #e9eeed;cursor:pointer;font-size:13px}.statrow:hover{background:#f4faf6}.statrow b{display:block}.statrow small{font-size:11px;display:block}.statrow.label{font-size:10px;cursor:default}.statrow .strip{gap:2px}.statrow .strip i{min-width:0}.statrow .run{text-align:center}.uncertain{background:#eee;color:#64716f}.logline{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;font-size:12px;border-bottom:1px solid #e7eeeb;padding:6px 0}.ticketRow{display:flex;align-items:center;gap:10px;border-top:1px solid #ebefee;padding:8px 0}.ticketRow button{padding:6px}.statLayout{grid-template-columns:minmax(0,1fr) 335px}.statrow button{font-size:12px}.statrow .strip{max-width:115px}.statrow .strip i{line-height:14px}
+@media(max-width:800px){.statrow{grid-template-columns:1.35fr 1.1fr .7fr .55fr 55px;font-size:12px;padding:12px 7px;gap:4px}.statrow>div:nth-child(3){display:none}.statrow small{font-size:10px}.filters label{flex:auto}.filters{padding:12px}.statrow button{font-size:10px}.scope{padding:16px}.statrow.label{font-size:9px;letter-spacing:0}.switcher button{font-size:12px}.statrow{overflow-wrap:anywhere}}
+</style>
+<style id="night">
+button.dark small,button.active small,button.lime small{color:#27401b!important} .bars div{color:#ffdacc}.bars div.hit{color:#bcfbe1}
+:root{color-scheme:dark;--ink:#e7eff5;--sub:#a0b4c4;--edge:#2b4053;--lime:#bef579;--sea:#69e4c2}
+body{background:#09121d;color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+header{background:#0d1c2a;border-bottom:1px solid var(--edge)}
+nav b{color:var(--ink);letter-spacing:-.8px}
+nav b::first-letter{color:var(--sea)}
+h1{letter-spacing:-1.5px}
+section,aside,dialog,.filters{background:#101e2c;color:var(--ink);border-color:var(--edge);box-shadow:0 5px 25px #0002}
+.hero,.scope,.suggest{background:linear-gradient(115deg,#102c37,#103e3e 65%,#124337);color:#efffff}
+small,.muted,label,.label,.row.label,.statrow.label,summary,.tag,.metrics div, .marginBox,.compactRate{color:var(--sub)}
+a,summary:hover,.metrics b,.run.on,.star.active{color:var(--sea)}
+input,select,textarea,button,nav button{background:#172b3d;color:var(--ink);border-color:#354e62}
+input::placeholder,textarea::placeholder{color:#95a9bb}
+button:hover,.statrow:hover,.row:hover,.chosen,.row.chosen,.statrow.chosen{background:#1a3644;color:white}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+button.dark,button.lime,button.active,button.added,button.dark:hover,button.lime:hover{background:var(--lime);border-color:var(--lime);color:#142814}
+.quick{background:#193d39;color:#87ebcb;border-color:#2d635c}
+button:disabled{opacity:.55}
+.metrics div,.marginBox,.label,.row.label,.statrow.label,.run,.uncertain,.push{background:#192c3c;color:#bdcfdb}
+.run.on,.yes,.bars .hit{background:#18483e;color:#8ff2d0}
+.no,.bars div{background:#532f33;color:#ffaf99}
+.row,.statrow,.ticketRow,.pad,.bar,td,th,hr,.history,.metrics div,.marginBox,[style*="border-bottom"]{border-color:var(--edge)!important}
+[style*="color:#18604c"],[style*="color:#12724d"],[style*="color:#117455"],.positive{color:var(--sea)!important}
+[style*="color:#b54732"],[style*="color:#a34929"],.negative{color:#ffae94!important}
+[style*="color:#697874"]{color:var(--sub)!important}
+.axis{background:linear-gradient(90deg,#283e50 49%,#91a5ab 49% 51%,#283e50 51%)}
+input[type=checkbox]{accent-color:var(--sea)}
+#dbbar{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#0c1926;border-radius:12px;border:1px solid var(--edge);font-size:13px;color:#bed3df}
+#dbbar strong{color:var(--sea)}#dbbar button{margin-left:auto}
+@media(max-width:700px){nav{flex-wrap:wrap}.statrow button{white-space:normal}#dbbar button{margin-left:0}h1{font-size:26px}}
+</style>
+<header><nav><b>◩ Propdesk</b><small style="color:#a3bdb1">NFL</small><button class=right id=watch onclick="saved=!saved;render()">☆ Watchlist</button><button onclick="switchView(false);settings.showModal()">Data feeds</button></nav></header>
+<main><div class=flex><h1>Streak board</h1><select class=right id=week onchange="loadWeek()"></select><button onclick="loadWeek()" aria-label="Refresh schedule">↻</button></div>
+<div id="dbbar"><strong id="localDb">Connecting to SQLite…</strong><span id="lineInfo">Checking consensus…</span><button onclick="syncOdds()">Check lines</button></div><div class="flex switcher"><button id=statsTab class=dark onclick="switchView(true)">Player stats</button><button id=bookTab onclick="switchView(false)">Priced props & backtests</button></div>
+<div id=explorer>
+<section class="hero scope"><div class=flex><div><div class=tag id=scopeTitle></div><h2 id=counts>Collecting game logs…</h2></div><button class="right lime" onclick="startStats(true)">Refresh ESPN</button></div><div id=coverage></div><div id=meter><i></i></div><details><summary>Coverage and calculation rules</summary><p id=gaps></p>Only completed 2026 regular-season games before the selected week count. Hit rate = hits ÷ reported games. A missing player stat breaks a run and stays out of the denominator. Scheduled byes follow the <a style="color:white" href="https://www.nfl.com/news/2026-nfl-schedule-release-every-team-bye-week" target="_blank">NFL calendar</a>. Conflicting team rows are excluded. A missing schedule week breaks all runs. Runs start at two. Ties use hit rate, then sample size. Team affiliation follows the latest available box score and can be outdated. Check injuries and rosters.</details></section>
+<section class="pad filters"><p style="margin:0 0 12px">Picks require a matching Over price from the last 30 minutes of −350 or better. Check the sportsbook for availability. Use Research only to see unpriced stats.</p><div class=flex style="margin-bottom:14px"><label>Show<select id=scopeMode onchange="filterStats()"><option value="screen">Priced candidates · −350 or better</option><option value="all">Research only · all thresholds</option></select></label><label>Player minimum<select id=volume onchange="filterStats()"><option value="60">60% of median</option><option value="75">75% of median</option><option value="50">50% of median</option><option value="0">Stat floors only</option></select></label><details style="flex:1;min-width:190px"><summary style="cursor:pointer;font-weight:600">What qualifies?</summary><small id=rules></small></details></div><div class=flex>
+<label>Player or team<input id=findStat type=search placeholder="Search" oninput="filterStats()"></label>
+<label>Game<select id=statGame onchange="filterStats()"><option value="">All games</option></select></label>
+<label>Statistic<select id=metric onchange="chooseMetric()"><option value="">All stats</option></select></label>
+<label>Threshold<select id=targetStat onchange="filterStats()"></select></label>
+<label>Min. games<input type=number min=1 max=17 id=minGames value=1 oninput="filterStats()"></label>
+<label>Min. hits %<input type=number min=0 max=100 id=minPct value=0 oninput="filterStats()"></label>
+<label>Min. run<input type=number min=0 max=17 id=minRun value=0 oninput="filterStats()"></label>
+<button onclick="resetStats()">Reset</button></div>
+<div class=flex style="margin-top:14px"><label><input type=checkbox id=bestOnly checked onchange="filterStats()"> One threshold per player and stat</label><small>Longest run, then highest hit rate, then highest threshold. Clear to see more qualifying levels.</small></div></section>
+<section class="pad" style="margin-top:12px"><div class=flex><b id=shortTitle>My stat picks</b><button class=right onclick="copyStats()">Copy list</button><button onclick="draftStats()">Suggest legs</button></div><div id=shortList></div><div id=draftInfo class=muted></div></section>
+<article class=statLayout><section><div class="bar flex"><b id=found></b><small>✓ Hit · × Miss · ? Missing · newest on right</small><button class=right id=prevPage onclick="page--;filterStats(false)">‹</button><span id=pageInfo></span><button id=nextPage onclick="page++;filterStats(false)">›</button></div><div id=statList></div></section><aside id=inspector></aside></article>
+</div>
+<div id=bookView hidden>
+<div id=statusline class=muted></div><div id=rail></div>
+<section class=suggest><div class=flex><div><small id=windowLabel></small><h2>Suggested parlay</h2></div><button class="right lime" id=copyPicks onclick="draftSlip()">Use these legs</button></div><div id=picks></div><details><summary>How we choose · up to 3 games</summary><p>Across this week’s upcoming games, apply your odds floor and take one streak of at least two per game. Require four graded results and three recent decisions. Screen using 65% overall and 35% recent hit rate (last five reported), each with one added win and loss to temper small samples. Subtract the break-even rate and keep only positive differences. Sort by streak length, then hit percentage, then sample size.</p><small>This is a historical screen, not a forecast. Review lines, injuries, weather and matchup context separately. The list updates as logs load. Game and player filters only change the board.</small></details></section><section class=pad style="margin-top:12px"><b>My parlay</b><div id=slip></div></section><section class="pad testing"><details id=tests ontoggle="if(this.open)runTest()"><summary>Weekly backtest <small> · Compare previous weeks</small></summary>
+<div class=flex style="margin:14px 0"><select id=mode onchange="runTest()"><option value=replay>Today's lines · replay</option><option value=archive>Historical lines · CSV</option></select><label>Legs <select id=size onchange="runTest()"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Min. prior results <select id=depth onchange="runTest()"><option>2</option><option selected>4</option><option>5</option><option>8</option></select></label><button class=dark onclick="runTest()">Run backtest</button></div>
+<small>Uses the visible board’s player logs and odds floor. Each week ranks qualifying lines using only earlier results. Missing weeks, including byes, interrupt replay streaks. The two-result setting relaxes the usual four-game minimum. Only full tickets with known outcomes count. Pushes drop out. Expand a week to audit each pick.</small>
+<p><b>Replay</b> holds today’s players, matchups, lines and prices fixed. This is a hypothetical comparison with selection bias. <b>Historical</b> uses uploaded matchups, prices and results with previous uploaded stats and any matching visible non-TD logs. Both depend on available history. Results reflect the current player pool and may be biased. Net units assume independent leg pricing and one unit staked per graded parlay. Load season for broader coverage.</p>
+<div id=testResult></div>
+<details><summary>Import historical prices and results</summary><small>2026 regular season · One row per offered line. Use a shared game ID per matchup, exact market name, Over or Under, American odds and actual stat. Leave unknown results empty. Include all candidates. This replaces the browser’s prior import. Plain CSV without embedded commas.</small>
+<textarea id=csvInput rows=4 style="width:100%">week,game,player,market,side,line,odds,result</textarea><input aria-label="CSV file" type=file accept=".csv" onchange="this.files[0]?.text().then(s=>$('csvInput').value=s)"><button onclick="importHistory()">Import CSV</button> <small id=csvMsg></small></details></details></section>
+<article><section><div class="flex bar"><input placeholder="Search players" id=q oninput="render()"><select id=market onchange="render()"><option value="">All markets</option></select><select id=price onchange="render()"><option value="-350">−350 or better</option><option value="0">Plus money</option></select><button class="right lime" onclick="add()">+ New line</button></div><div style="padding:0 15px 12px" class=muted><button id=scan onclick="scanAll()" style="padding:6px 10px">Load season</button> <span id=progress>2+ straight, then season hit % · ✓ Hit  × Miss  – Push · Newest at right · + at least</span></div><div style="padding:0 15px 10px"><small>Rates use available season results at this line, excluding pushes. Partial logs can affect rankings. Only runs of two or more are labeled.</small></div><div id=list></div></section><aside id=detail></aside></article>
+</div><p class=muted>All times Eastern · Prices can change. Verify lines and injuries before kickoff. Historical hits are not forecasts. 21+ only.<br><a href="https://dknetwork.draftkings.com/draftkings-sportsbook-player-props/">DraftKings props</a> · <a href="https://www.nfl.com/schedules/">NFL schedule</a> · <a href="https://www.nfl.com/injuries/">Injuries</a> · <a href="https://open-meteo.com/">Open-Meteo</a> · ESPN box scores</p></main>
+<dialog id=settings><button class=right onclick="settings.close()">Close</button><h2>Data feeds</h2><p>ESPN game logs and public BettingPros consensus snapshots are stored in SQLite on your server. See <a href="/health" target="_blank">sync status</a>.</p><p>Lines cover the public first page only. Check the price with your sportsbook. Manual quotes take precedence for 30 minutes. Saved picks, notes and imported backtest files stay in this browser.</p><button onclick="syncOdds();settings.close()">Check latest snapshot</button></dialog>
+<dialog id=editor><form id=form><h2>Track a prop</h2><select id=match></select><input id=player required placeholder="Player name"><select id=type></select><select id=side><option>Over</option><option>Under</option></select><input id=line required type=number min=0 step=.5 placeholder="Line, e.g. 49.5"><input id=american required type=number placeholder="American odds, e.g. -140"><button class=dark>Save prop</button> <button type=button onclick="editor.close()">Cancel</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),get=k=>JSON.parse(localStorage.getItem(k)||'{}'),put=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),types=['Touchdowns','Passing yards','Passing TDs','Receiving yards','Receptions','Rushing yards','Longest catch','Longest rush','Pass attempts','Completions'],fixtures=[]
+const ids={SF:25,LAC:24,SEA:26,PHI:21,CHI:3,BUF:2,CIN:4,CAR:29,MIA:15,GB:9,JAX:30,HOU:34,CLE:5,NYG:19,BAL:33,PIT:23,NO:18,TB:27,IND:11,TEN:10,ATL:1,WSH:28,NYJ:20,ARI:22,DAL:6,LAR:14,DEN:7,LV:13,DET:8,MIN:16,NE:17,KC:12}
+fixtures.forEach(g=>g.teams=[g.a,g.h].map(abbreviation=>({abbreviation,id:String(ids[abbreviation])})))
+const norm=s=>s=='WAS'?'WSH':s,fmt=d=>new Date(d).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),base='/espn/',json=async u=>{let r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error();return r.json()}
+let games=[],home='',saved=false,hot=false,stars=get('stars'),custom=get('custom'),logs={},historyRows={},tickets=get("tickets"),manual=get("manualWeeks"),notes=get('notes'),selected='',version=0,active=[],cache={},year=2026
+for(let w=1;w<=18;w++)week.add(new Option('2026  ·  Week '+w,w))
+week.value=Math.min(18,Math.max(1,15+Math.floor((Date.now()-Date.parse('2026-12-15T05:00Z'))/604800000)))
+types.forEach(t=>{type.add(new Option(t,t));market.add(new Option(t,t))})
+async function loadWeek(){
+let v=++version,w=week.value;progress.textContent='2+ straight, then season hit % · ✓ Hit  × Miss  – Push · Newest at right · + at least';loaded={};cache={};missing={};logs={};historyRows={};home='';selected='';games=[];render();startStats();$('statusline').textContent='Checking kickoff times…'
+try{let data=await json(base+'scoreboard?dates=2026&seasontype=2&week='+w+'&limit=100');if(v!=version)return
+let gs=data.events.filter(e=>e.week.number==w&&e.season.year==2026).map(e=>{let c=e.competitions[0],teams=['away','home'].map(s=>c.competitors.find(t=>t.homeAway==s).team);return {a:norm(teams[0].abbreviation),h:norm(teams[1].abbreviation),teams,date:e.date,venue:c.venue}})
+if(!gs.length)throw Error();games=gs;render();syncGames();if(gs.some(g=>props(g).length))scanAll()}catch{if(v==version){render(true);syncGames()}}}
+function validPrice(p){return Number.isInteger(p?.o)&&Math.abs(p.o)>=100&&p.o>=-350}
+let consensus=null
+async function dbInfo(){
+ try{
+ const d=await json('/health')
+ $('localDb').textContent='SQLite · '+d.finals+' finals · '+d.snapshots+' odds snapshots'+(d.running?' · syncing':d.lastRun?.errors?' · '+d.lastRun.errors+' feed errors':'')
+ }catch{$('localDb').textContent='Database offline'}
+}
+async function syncOdds(){
+ const id=++quoteRequest
+ try{
+  const data=await json('/lines')
+  if(id!==quoteRequest)return
+  if(Date.now()-data.ts*1000>1800000)throw Error('Expired snapshot')
+  consensus=data
+  $('lineInfo').textContent='Week '+data.week+' · BettingPros · '+data.checked+' of '+(data.total||'?')+' rows checked · '+fmt(data.ts*1000)+' ET'
+ }catch{
+  if(id!==quoteRequest)return
+  consensus=null
+  $('lineInfo').textContent='No fresh consensus quotes. Manual prices available.'
+ }
+ render();filterStats();dbInfo()
+ if(games.some(g=>props(g).length))scanAll()
+}
+let quoteRequest=0
+function props(g){
+ const k=week.value+g.h,now=Date.now()
+ const lines=consensus?.week==+week.value&&now-consensus.ts*1000<1800000?consensus.lines.filter(p=>norm(p.h)===g.h&&norm(p.a)===g.a).map(p=>({...p,src:'BettingPros consensus · '+fmt(consensus.ts*1000)+' ET'})):[]
+ const manualLines=Object.values(custom[k]||{}).filter(p=>now-p.saved<1800000)
+ const seen=new Set()
+ return [...manualLines,...lines].map(p=>({...p,g,id:JSON.stringify([k,clean(p.n),p.t,p.l,p.s])})).filter(p=>!seen.has(p.id)&&seen.add(p.id)&&validPrice(p))
+}
+const hit=(p,x)=>p.s=='Over'?x>p.l:x<p.l,streak=p=>{if(p.snap?.confirmed&&!loaded[p.id]&&!Object.keys(manual[statKey(p)]||{}).length)return p.snap.confirmed;let n=0,last=+week.value;for(let [w,x] of historyRows[p.id]||[]){if(!hit(p,x)||(missing[p.id]?missing[p.id].some(m=>m>w):last-w>1))break;last=w;n++}return n},desc=p=>p.t==0&&p.l==.5&&p.s=='Over'?'Anytime TD':p.s+' '+p.l,od=p=>(p.o>0?'+':'')+p.o
+let offline=false
+function render(f=offline){offline=f;let gs=games.filter(g=>Date.parse(g.date)>Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))
+let all=gs.flatMap(props).filter(validPrice);all.forEach(initRows);suggest(all);$('statusline').textContent=gs.length+' upcoming games  ·  '+all.length+' props  ·  '+'Consensus and manual prices · −350 or better'+(f?'  ·  ESPN unavailable':'')
+rail.innerHTML=[{h:'',a:'All games'},...gs].map(g=>'<button class="'+(home==g.h?'dark':'')+'" onclick="home=\''+g.h+'\';render()"><small>'+(g.h?fmt(g.date):'WEEK '+week.value)+'</small><b>'+g.a+(g.h?' @ '+g.h:'')+'</b><small>'+(g.h?props(g).length:all.length)+' props</small></button>').join('')
+watch.className='right '+(saved?'active':'');watch.textContent=(saved?'★':'☆')+' Watchlist '+all.filter(p=>stars[p.id]).length
+active=all.filter(p=>(!home||p.g.h==home)&&(!saved||stars[p.id])&&p.o>=+price.value&&types[p.t].startsWith(market.value)&&p.n.toLowerCase().includes(q.value.toLowerCase())).sort(compareProps)
+if(!active.some(p=>p.id==selected))selected=active[0]?.id||''
+list.innerHTML='<div class="row label"><span></span><span>PLAYER</span><span>MARKET</span><span>ODDS</span><span>RECENT / HIT %</span><span>RUN ↓</span><span>PARLAY</span></div>'+active.map(boardRow).join('')+(active.length?'':'<p class=pad>' +(!gs.length?'No upcoming games loaded.':'No matching lines. Choose + Prop to enter this market, or select a matchup and use Data feeds.')+'</p>')
+drawSlip(all);if($('tests').open)runTest();show(active.find(p=>p.id==selected))}
+function toggle(i){let k=active[i].id;stars[k]=!stars[k];put('stars',stars);render()}
+function choose(i){selected=active[i].id;render();if(innerWidth<=1080)detail.scrollIntoView({behavior:'smooth'})}
+function add(){if(market.value)type.value=market.value;match.replaceChildren();games.filter(g=>Date.parse(g.date)>Date.now()).forEach(g=>match.add(new Option(g.a+' @ '+g.h,g.h)));if(!match.length)return alert('Select a week with upcoming games.');if(home)match.value=home;editor.showModal()}
+function save(h,p){p.saved=Date.now();let k=week.value+h;custom[k]??={};custom[k][JSON.stringify([p.n,p.t,p.l,p.s])]=p;put('custom',custom)}
+form.onsubmit=e=>{e.preventDefault();if(!Number.isInteger(+american.value)||Math.abs(+american.value)<100||!player.value.trim())return alert('Use a name and odds of +100 or higher or −100 or lower.');home=match.value;save(home,{n:player.value.trim(),t:type.selectedIndex,s:side.value,l:+line.value,o:+american.value,src:'Manual entry'});editor.close();switchView(false);saved=hot=false;market.value=q.value='';price.value=-350;selected='';render();if(+american.value< -350)alert('Price saved to replace any older quote. This line is excluded below −350.');scanAll()}
+
+let token=0
+function show(p){let v=++token
+if(!p){detail.innerHTML='<div class=pad><b>Matchup research</b><p>Choose a line to see its history and matchup. Add props manually or connect Data feeds.</p></div>';return}
+if(!logs[p.id])mergeRows(p,[],+week.value);let a=logs[p.id]||[],o=p.o,b=o<0?-o/(100-o):100/(100+o),hits=a.filter(x=>hit(p,x)).length
+detail.innerHTML='<div class=hero><div class=tag>'+p.g.a+' @ '+p.g.h+' &nbsp; / &nbsp; '+fmt(p.g.date)+' ET</div><h2>'+esc(p.n)+'</h2>'+types[p.t]+' · '+desc(p)+' &nbsp; <b>'+od(p)+'</b></div><div class=pad><small>'+esc(p.src)+(p.snap?' · <a href=https://linesmart.app/nfl/props/'+p.snap.slug+'/ target=_blank>Source</a>':'')+'</small><p><b>'+(100*b).toFixed(1)+'%</b> break-even rate</p><button class=lime onclick="leg(selected)">'+(tickets[week.value]?.includes(selected)?'Remove from':'Add to')+' parlay</button>'+cushion(p,true)+'<p><b>Reported results</b><br><small>Hit rate · '+percentage(stats(p))+' ('+stats(p).wins+'/'+stats(p).n+')<br>Loaded wins–losses–pushes · '+recordOf(p,a)+'<br>Last 5 · '+recordOf(p,a.slice(0,5))+' &nbsp; Up to 10 · '+recordOf(p,a.slice(0,10))+'</small></p> <small>Newest first</small><div class=bars style="overflow:auto">'+a.map((x,i)=>'<div class="'+(hit(p,x)?'hit':'')+'" style="min-width:43px;'+(x==p.l?'background:#eee':'')+'">W'+historyRows[p.id][i][0]+'<br>'+x+'</div>').join('')+'</div><small>Only reported stats for this matchup’s teams count. Byes are skipped in ESPN logs. Gaps break streaks. A + indicates a minimum confirmed run, including longer published streaks beyond the displayed games. TD snapshots show scored (1) or did not score (0). ESPN counts rushing and receiving TDs. Manual stats override matching weeks and carry forward.</small><div id=recent class=muted>'+(a.length?percentage(stats(p))+' hit rate · '+(ranking(p)?runText(p)+' straight · ':'')+(Object.keys(manual[statKey(p)]||{}).length?'Includes manual data':p.snap&&!loaded[p.id]?'LineSmart · recent games shown':'ESPN / available logs'):'Checking box scores…')+'</div><details><summary style="cursor:pointer;margin:9px 0">Edit weekly stats</summary><input id=vals style="width:100%" value="'+Object.entries(manual[statKey(p)]||{}).filter(([n])=>+n<+week.value).map(r=>r.join('=')).join(',')+'" placeholder="14=65,13=42"><button onclick="record()">Save results</button></details><hr style="border:1px solid #edf0ec"><b>Kickoff conditions</b><p id=weather class=muted>Checking forecast…</p><b>Team tendencies</b><p id=team class=muted>Checking recent games…</p><b>Game plan to watch</b><p>'+['Check goal-line carries and end-zone targets. A split backfield can dilute scoring chances even in a high-total game.','A deficit can increase attempts. Check whether pressure forces shorter throws.','Look for red-zone passing volume. Goal-line runs can cap passing touchdowns.','Check route depth and coverage. A defense conceding short catches can still limit yardage.','Check target share and short routes against pressure. A run-heavy lead could reduce attempts.','A lead can sustain carries. Check the backfield split and opponent rushing yards allowed.','Check deep targets, safety help and wind. One long gain can decide this line.','Review explosive runs allowed and carry share. A small workload limits chances.','Check neutral passing volume and whether a possible deficit could increase attempts.','Check short targets, pressure and expected attempts. Sacks remove completion opportunities.'][p.t]+'</p><textarea style="width:100%" placeholder="Injury or matchup notes…" oninput="notes[selected]=this.value;put(\'notes\',notes)">'+esc(notes[p.id]||'')+'</textarea></div>'
+forecast(p,v);research(p,v)}
+function prior(events,w,kick){
+return events.filter(e=>e.competitions?.[0]?.status?.type?.completed===true&&+e.week?.number>=1&&+e.week.number<w&&(!e.season?.type||+e.season.type===2)&&(!e.season?.year||+e.season.year===2026)&&Date.parse(e.date)<Math.min(Date.now(),Date.parse(kick))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))}
+function statKey(p){return JSON.stringify([2026,clean(p.n),p.t])}
+function mergeRows(p,rows,w){
+let map=new Map(p.snap?.rows||[])
+for(let r of rows)map.set(r.w,r.x)
+if(p.snap&&!loaded[p.id])missing[p.id]=[]
+for(let [n,x] of Object.entries(manual[statKey(p)]||{}))if(+n<w)map.set(+n,x)
+let a=[...map].sort((a,b)=>b[0]-a[0]);historyRows[p.id]=a
+if(a.length)logs[p.id]=a.map(r=>r[1]);else delete logs[p.id]
+}
+function record(){let p=active.find(x=>x.id==selected),k=statKey(p),m={}
+for(let item of vals.value.trim().split(/[, ]+/).filter(Boolean)){
+let [n,x]=item.split('=')
+if(!/^\d+$/.test(n)||+n<1||+n>=+week.value||!/^[-]?\d+$/.test(x))return alert('Use earlier completed weeks only, e.g. 14=65,13=42')
+m[+n]=+x}
+manual[k]={...Object.fromEntries(Object.entries(manual[k]||{}).filter(([n])=>+n>=+week.value)),...m};put('manualWeeks',manual);delete logs[p.id];mergeRows(p,[],+week.value);render()}
+function recordOf(p,a=logs[p.id]||[]){let wins=a.filter(x=>hit(p,x)).length,push=a.filter(x=>x===p.l).length;return [wins,a.length-wins-push,push].join('–')}
+function rate(p){let a=logs[p.id].filter(x=>x!==p.l);return a.filter(x=>hit(p,x)).length/a.length}
+
+
+let loaded={},suggested=[]
+function initRows(p){
+if(!historyRows[p.id])mergeRows(p,[],+week.value)
+}
+function stats(p){
+let a=logs[p.id]||[],d=a.filter(x=>x!==p.l),wins=d.filter(x=>hit(p,x)).length,n=d.length
+if(p.snap&&!loaded[p.id]&&!Object.keys(manual[statKey(p)]||{}).length){wins=p.snap.wins;n=p.snap.total}
+let recent=a.slice(0,5).filter(x=>x!==p.l),r=recent.filter(x=>hit(p,x)).length,run=ranking(p),implied=p.o<0?-p.o/(100-p.o):100/(100+p.o)
+let score=.65*(wins+1)/(n+2)+.35*(r+1)/(recent.length+2)-implied
+return {n,wins,r,k:recent.length,run,score,implied}
+}
+function runText(p){let n=ranking(p);if(!n)return '';return n+(p.snap&&!loaded[p.id]&&n>=logs[p.id]?.length&&n?'+':'')}
+function strip(p){return '<div class="strip" aria-label="Oldest to newest">'+(historyRows[p.id]||[]).slice(0,10).reverse().map(([w,x])=>'<i title="Week '+w+' · '+x+'" class="'+(x===p.l?'push':hit(p,x)?'yes':'no')+'">'+(x===p.l?'–':hit(p,x)?'✓':'×')+'</i>').join('')+'</div>'}
+function ranking(p){const n=streak(p);return n>=2?n:0}
+function fraction(a){return a.n?a.wins/a.n:-1}
+function percentage(a){return a.n?Number((100*fraction(a)).toFixed(1))+'%':'—'}
+function compareProps(p,q){
+const a=stats(p),b=stats(q)
+return b.run-a.run||fraction(b)-fraction(a)||b.n-a.n||b.score-a.score||p.n.localeCompare(q.n)
+}
+function boardRow(p,i){
+let a=stats(p)
+return '<div class="row '+(selected==p.id?'chosen':'')+'" tabindex=0 onkeydown="if(event.target===this&&event.key===\'Enter\')this.click()" onclick="choose('+i+')"><button aria-label="Watch player" class=star onclick="event.stopPropagation();toggle('+i+')">'+(stars[p.id]?'★':'☆')+'</button><div><b>'+esc(p.n)+'</b><small>'+p.g.a+' @ '+p.g.h+'</small></div><div><b>'+desc(p)+'</b><small>'+types[p.t]+'</small>'+cushion(p)+'</div><b class=odds>'+od(p)+'</b><div class=formline>'+(logs[p.id]?strip(p)+'<small><strong>'+percentage(a)+'</strong> · '+a.wins+'/'+a.n+'</small>':'<small>Log pending</small>')+'</div><b class="run '+(a.run?'on':'')+'">'+(a.run?runText(p):'<span class=compactRate>'+percentage(a)+'</span>')+'</b><button class="quick '+(tickets[week.value]?.includes(p.id)?'added':'')+'" aria-pressed="'+!!tickets[week.value]?.includes(p.id)+'" onclick="event.stopPropagation();quickAdd('+i+',this)">'+(tickets[week.value]?.includes(p.id)?'✓ Added':'+ Prop')+'</button></div>'
+}
+function clearsFloors(p){
+ const values=(logs[p.id]||[]).filter(Number.isFinite).sort((a,b)=>a-b)
+ if(!values.length)return false
+ const median=(values[Math.floor(values.length/2)]+values[Math.floor((values.length-1)/2)])/2
+ const threshold=p.s==='Over'?Math.floor(p.l)+1:Math.ceil(p.l)-1
+ return threshold>=Math.max(floors[p.t],Math.ceil(median*Number($('volume').value)/100))
+}
+function suggest(all){
+let seen=new Set
+suggested=all.filter(p=>{let a=stats(p);return validPrice(p)&&clearsFloors(p)&&p.o>=+price.value&&a.n>=4&&a.k>=3&&a.run>=2&&a.score>0}).sort(compareProps).filter(p=>!seen.has(p.g.h)&&seen.add(p.g.h)).slice(0,3)
+let good=suggested.length>=2
+$('copyPicks').disabled=!good
+$('picks').innerHTML=good?suggested.map((p,i)=>{let a=stats(p);return '<button onclick="focusPick('+i+')"><small>'+p.g.a+' @ '+p.g.h+' <strong style="float:right">'+od(p)+'</strong></small><b>'+esc(p.n)+'</b>'+desc(p)+(p.t?' · '+types[p.t]:'')+strip(p)+'<small>'+percentage(a)+' ('+a.wins+'/'+a.n+') · '+a.r+'/'+a.k+' recent · '+runText(p)+' straight</small></button>'}).join(''):'<p>Fewer than two games have qualifying streaks of at least two. Load season stats or add lines for this week.</p>'
+}
+function focusPick(i){let p=suggested[i];selected=p.id;home=market.value=q.value='';saved=false;render();(innerWidth<=1080?detail:document.querySelector('.chosen'))?.scrollIntoView({block:'center'})}
+function draftSlip(){if(suggested.length<2)return;if(tickets[week.value]?.length&&!confirm('Replace this week’s parlay?'))return;tickets[week.value]=suggested.map(p=>p.id);put('tickets',tickets);render()}
+function valueFrom(r,t,a){
+let labels=r.labels.map(x=>x.toUpperCase()),key=['TD','YDS','TD','YDS','REC','YDS','LONG','LONG','ATT','CMP'][t]
+let i=labels.findIndex(x=>x===key||key==='LONG'&&['LNG','LG'].includes(x)||key==='CMP'&&x==='COMP')
+let x=a.stats[i]
+if(i<0&&t>=8){let j=labels.findIndex(x=>/^(C|CMP|COMP)[\/-](A|ATT)$/.test(x));x=String(a.stats[j]).split(/[\/-]/)[t===8?1:0]}
+return /^-?\d+$/.test(String(x))?+x:NaN
+}
+function leg(id){let a=tickets[week.value]??=[];if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);put('tickets',tickets);render()}
+let currentLegs=[]
+function drawSlip(all){
+let w=+week.value;windowLabel.textContent='Week '+w+' parlay  ·  '+(w>1?'2026 weeks 1–'+(w-1)+' · completed games only':'No prior games')
+let a=currentLegs=all.filter(p=>tickets[w]?.includes(p.id)).sort(compareProps),same=new Set(a.map(p=>p.g.h)).size<a.length
+slip.innerHTML=a.length?a.map((p,i)=>'<div class=flex style="border-bottom:1px solid #eee;padding:6px 0"><b>'+esc(p.n)+'</b> '+types[p.t]+' '+desc(p)+' · '+od(p)+' <small>'+p.g.a+' @ '+p.g.h+' · '+(logs[p.id]?percentage(stats(p))+' hits'+(ranking(p)?' · '+runText(p)+' straight':''):'Log pending')+'</small><button class=right onclick="leg(currentLegs['+i+'].id)">Remove</button></div>').join('')+'<b>'+a.length+' legs</b> · '+(same?'Same-game legs may correlate. Check sportsbook pricing.':'Illustrative decimal odds '+a.reduce((r,p)=>r*(1+(p.o>0?p.o/100:100/-p.o)),1).toFixed(2)):' · <small>Select a prop or use the suggested legs above.</small>'}
+const coords={BUF:[42.77,-78.79],PHI:[39.9,-75.17],CAR:[35.23,-80.85],GB:[44.5,-88.06],NYG:[40.81,-74.07],PIT:[40.45,-80.02],TB:[27.98,-82.5],TEN:[36.17,-86.77],WSH:[38.91,-76.86],KC:[39.05,-94.48],ARI:[33.53,-112.26],HOU:[29.68,-95.41],CHI:[41.86,-87.62],CIN:[39.1,-84.52],CLE:[41.51,-81.7],DEN:[39.74,-105.02],JAX:[30.32,-81.64],MIA:[25.96,-80.24],NE:[42.09,-71.26],NYJ:[40.81,-74.07],SEA:[47.6,-122.33],SF:[37.4,-121.97],BAL:[39.28,-76.62],ATL:[33.76,-84.4],IND:[39.76,-86.16],DAL:[32.75,-97.09]}
+async function forecast(p,v,stat=false){let h=p.g.h,c=coords[h],roof=['DAL','IND','HOU','ARI','ATL'].includes(h)
+if(!c)return $(stat?'statWeather':'weather').textContent=['LAC','LAR'].includes(h)?'SoFi · Covered, open sides. Rain exposure is limited.':'Covered home venue · Lower weather exposure.'
+try{let d=await memo('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&forecast_days=16&hourly=temperature_2m,wind_speed_10m,precipitation_probability&temperature_unit=fahrenheit&wind_speed_unit=mph&timeformat=unixtime'),a=d.hourly,i=a.time.findIndex(t=>Math.abs(t-Date.parse(p.g.date)/1000)<=1800);if(i<0)throw Error();if(v===(stat?statForecast:token))$(stat?'statWeather':'weather').textContent=(roof?'Check roof status. Outside · ':'')+a.temperature_2m[i]+'°F · '+a.wind_speed_10m[i]+' mph wind · '+a.precipitation_probability[i]+'% precip. '+(a.wind_speed_10m[i]>=15?'If exposed, review deep passing risk and possible shifts toward rushing.':'')
+}catch{if(v===(stat?statForecast:token))$(stat?'statWeather':'weather').textContent='Forecast unavailable. Check closer to kickoff.'}}
+const memo=u=>cache[u]??=json(u).catch(e=>{delete cache[u];throw e}),clean=s=>s.toLowerCase().replace(/ (jr\.?|iii|ii|sr\.?)$/,'').replace(/[^a-z]/g,'')
+let missing={}
+async function research(p,v,batch=false){let w=+week.value,revision=version;
+try{let teams=p.g.teams;if(!teams)throw Error()
+let result=await Promise.all(teams.map(async t=>{
+let s=await memo(base+'teams/'+t.id+'/schedule?season=2026&seasontype=2'),events=prior(s.events,w,p.g.date)
+if(!events.length)return {values:[],summary:t.abbreviation+" · No completed weeks"}
+let boxes=await Promise.all(events.map(async e=>(await memo(base+'summary?event='+e.id).catch(()=>null))?.boxscore))
+let values=boxes.map(b=>{let rows=b?.players?.find(x=>x.team.id==t.id)?.statistics||[],arr=[]
+for(let r of rows){let field=[['rushing','receiving'],['passing'],['passing'],['receiving'],['receiving'],['rushing'],['receiving'],['rushing'],['passing'],['passing']][p.t];if(!field.includes(r.name))continue;let a=r.athletes.find(x=>clean(x.athlete.displayName)==clean(p.n));if(a){let x=valueFrom(r,p.t,a);if(Number.isFinite(x))arr.push(x)}}return arr.length?arr.reduce((a,b)=>a+b):NaN})
+let avg=(own,k)=>{let a=boxes.map(b=>Number(b?.teams?.find(x=>(x.team.id==t.id)==own)?.statistics?.find(x=>x.name==k)?.displayValue));return Number.isFinite(a.reduce((x,y)=>x+y))?Math.round(a.reduce((x,y)=>x+y)/a.length):'—'}
+return {values,weeks:events.map(e=>+e.week.number),summary:t.abbreviation+' · '+[true,false].map(o=>avg(o,'netPassingYards')+'/'+avg(o,'rushingYards')).join(' vs ')}}))
+if(revision!=version||(!batch&&v!=token))return
+let r=result.find(x=>x.values.some(Number.isFinite)),old=JSON.stringify(historyRows[p.id])
+if(r&&(!p.snap||r.values.filter(Number.isFinite).length>=p.snap.total)){
+loaded[p.id]=true;mergeRows(p,r.values.map((x,i)=>({w:r.weeks[i],x})).filter(row=>Number.isFinite(row.x)),w)
+missing[p.id]=r.weeks.filter(n=>!historyRows[p.id].some(([wk])=>wk==n))
+}
+if(batch)return
+if(r&&old!==JSON.stringify(historyRows[p.id])){render();return}
+$('team').innerText='Pass/rush yards per game · offense vs allowed (season)\n'+result.map(x=>x.summary).join('\n')
+if(!logs[p.id])$('recent').textContent='No matching player stats.'
+}catch{if(!batch&&v==token){$('team').textContent='ESPN data unavailable.';if(!logs[p.id])$('recent').textContent='No verified log. Enter results manually.'}}}
+async function scanAll(){
+if(scan.disabled)return;let v=version,ps=games.filter(g=>(!home||g.h==home)&&Date.parse(g.date)>Date.now()).flatMap(props);scan.disabled=true
+for(let [i,p] of ps.entries()){if(v!=version)break;progress.textContent='Checking '+(i+1)+' of '+ps.length;mergeRows(ps[i],(historyRows[ps[i].id]||[]).map(([w,x])=>({w,x})),+week.value);await research(p,-1,true)}
+progress.textContent=v==version?ps.filter(p=>logs[p.id]).length+' of '+ps.length+' available logs. Missing results excluded.':'Week changed.';scan.disabled=false;render()}
+function quickAdd(i,button){
+let top=button.getBoundingClientRect().top
+leg(active[i].id)
+let next=document.querySelectorAll('.quick')[i]
+if(next){window.scrollBy(0,next.getBoundingClientRect().top-top);next.focus({preventScroll:true})}
+}
+function margin(p,x){return (p.s==='Over'?1:-1)*(x-p.l)}
+function signed(x){return (x>0?'+':'')+Number(x.toFixed(2))}
+function average(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function cushion(p,full=false){
+let rows=historyRows[p.id]||[]
+if(!rows.length)return ''
+if(p.t===0&&p.snap&&p.l!==.5)return ''
+if(p.t===0&&p.snap)rows=rows.map(([w,x])=>[w,Number(x>0)])
+let a=rows.map(([,x])=>margin(p,x)),avg=average(a),unit=['TD','yd','TD','yd','rec','yd','yd','yd','att','cmp'][p.t]
+let label=p.t===0&&p.snap?'scoring indicator':unit
+let text=signed(avg)+' '+(p.t===0&&p.snap?'binary':unit)
+if(!full)return '<small class="avg '+(avg<0?'neg':'')+'" title="Mean signed margin across '+a.length+' loaded results">Avg '+text+'</small>'
+let scale=Math.max(1,...a.map(Math.abs))
+return '<details class=marginBox open><summary>Average margin &nbsp; '+signed(avg)+' · '+label+'</summary><small>'+a.length+' loaded games · Last '+Math.min(5,a.length)+' avg '+signed(average(a.slice(0,5)))+'<br>Positive clears the line. Zero pushes. '+(p.t===0&&p.snap?'Scored = 1, no score = 0.':'')+'</small>'+rows.map(([w,x],i)=>'<div class=mrow><small>W'+w+' · '+x+'</small><div class=axis><i style="width:'+Math.abs(a[i])*50/scale+'%;'+(a[i]<0?'right:50%;background:#d57351':'left:50%')+'"></i></div><b>'+signed(a[i])+'</b></div>').join('')+'</details>'
+}
+let archive=get('history2026').rows||[]
+function readArchive(str){
+let lines=str.trim().split(/\r?\n/),header='week,game,player,market,side,line,odds,result'
+if(lines.shift()?.trim().toLowerCase()!==header||!lines.length)throw Error('Use the displayed header and at least one row.')
+let seen=new Set(),values=new Map()
+return lines.map((line,i)=>{
+let cells=line.split(',').map(x=>x.trim()),[w,g,n,m,s,l,o,x]=cells,t=types.findIndex(y=>y.toLowerCase()===m?.toLowerCase())
+if(!clean(n||"")||cells.length!==8||cells.slice(0,7).some(y=>!y)||!Number.isInteger(+w)||+w<1||+w>18||t<0||!['Over','Under'].includes(s)||!Number.isFinite(+l)||!Number.isInteger(+o)||Math.abs(+o)<100||x!==''&&!Number.isInteger(+x))throw Error('Check CSV row '+(i+2)+'.')
+let key=JSON.stringify([+w,clean(n),t,s,+l]);if(seen.has(key))throw Error('Duplicate line on row '+(i+2));seen.add(key)
+let k=JSON.stringify([+w,clean(n),t]);if(x!==''){if(values.has(k)&&values.get(k)!==+x)throw Error('Conflicting results at row '+(i+2));values.set(k,+x)}
+return {w:+w,g,n,t,s,l:+l,o:+o,x:x===''?null:+x}
+})
+}
+function importHistory(){
+try{let a=readArchive($('csvInput').value);put('history2026',{rows:a});archive=a;$('mode').value='archive';$('csvMsg').textContent=a.length+' lines saved in this browser.';runTest()}catch(e){$('csvMsg').textContent=e.message}
+}
+function evaluateWeek(pool,w,depth,limit,floor){
+let eligible=[]
+for(let p of pool){
+if(p.o<floor)continue
+let prior=p.rows.filter(([wk,x])=>wk<w&&Number.isFinite(x)).sort((a,b)=>b[0]-a[0])
+let a=prior.map(r=>r[1]),d=a.filter(x=>x!==p.l),n=d.length
+if(n<depth)continue
+let wins=d.filter(x=>hit(p,x)).length,r=a.slice(0,5).filter(x=>x!==p.l),k=r.length,run=0,last=w
+for(let [wk,x] of prior){if(last-wk>1||!hit(p,x))break;run++;last=wk}
+let score=.65*(wins+1)/(n+2)+.35*(r.filter(x=>hit(p,x)).length+1)/(k+2)-(p.o<0?-p.o/(100-p.o):100/(100+p.o))
+if(run>=2&&k>=Math.min(3,depth)&&score>0)eligible.push({p,run,wins,n,score})
+}
+let gamesUsed=new Set(),names=new Set()
+let top=eligible.sort((a,b)=>b.run-a.run||b.wins/b.n-a.wins/a.n||b.n-a.n||b.score-a.score||a.p.n.localeCompare(b.p.n)).filter(({p})=>!gamesUsed.has(p.game)&&!names.has(clean(p.n))&&gamesUsed.add(p.game)&&names.add(clean(p.n))).slice(0,limit)
+let legs=top.map(z=>{let p=z.p,x=p.actual;return {...z,x,result:!Number.isFinite(x)?'Unknown':x===p.l?'Push':hit(p,x)?'Win':'Loss'}})
+let state=legs.length<limit?'Skipped':legs.some(l=>l.result==='Unknown')?'Incomplete':legs.some(l=>l.result==='Loss')?'Loss':legs.every(l=>l.result==='Push')?'Push':'Win'
+let net=state==='Win'?legs.reduce((v,{p,result})=>result==='Push'?v:v*(1+(p.o>0?p.o/100:100/-p.o)),1)-1:state==='Loss'?-1:0
+return {w,legs,state,net}
+}
+function runTest(){
+let archived=$('mode').value==='archive',depth=+$('depth').value,limit=+$('size').value,stop=Math.min(+week.value,15+Math.floor((Date.now()-Date.parse('2026-12-15T05:00Z'))/604800000)),out=[]
+let pool=active.map(p=>({...p,game:p.g.h,rows:historyRows[p.id]||[]}))
+for(let w=depth+1;w<stop;w++){
+let candidates=archived?archive.filter(r=>r.w===w).map(r=>({...r,game:r.g,actual:r.x,rows:[...new Map([...(pool.find(p=>clean(p.n)===clean(r.n)&&p.t===r.t&&p.t!==0)?.rows||[]),...archive.filter(b=>b.w<w&&b.t===r.t&&clean(b.n)===clean(r.n)&&b.x!==null).map(b=>[b.w,b.x])])]})):pool.map(p=>({...p,actual:p.rows.find(([wk])=>wk===w)?.[1]}))
+out.push(evaluateWeek(candidates,w,depth,limit,+price.value))
+}
+let graded=out.filter(z=>['Win','Loss'].includes(z.state)),wins=graded.filter(z=>z.state==='Win').length,legs=graded.flatMap(z=>z.legs).filter(x=>x.result!=='Push'),net=graded.reduce((s,r)=>s+r.net,0)
+let rate=(x,n)=>n?Math.round(x/n*100)+'% ('+x+'/'+n+')':'—'
+$('testResult').innerHTML='<div class=metrics><div>Parlays won<b>'+rate(wins,graded.length)+'</b></div><div>Legs won<b>'+rate(legs.filter(l=>l.result==='Win').length,legs.length)+'</b></div><div>'+(archived?'Net · 1 unit per ticket<b>'+(graded.length?signed(net)+' u':'—'):'Incomplete weeks<b>'+out.filter(z=>z.state==='Incomplete').length)+'</b></div></div>'+
+(!graded.length?'<p>No graded tickets. Load more game logs, broaden filters or lower the minimum. '+(archived?'Import weekly lines and results below.':'')+'</p>':'')+
+out.reverse().map(({w,legs,state})=>'<details class=weekrow '+(state==='Win'||state==='Loss'?'open':'')+'><summary>Week '+w+' · '+state+' · '+legs.length+'/'+limit+' legs</summary>'+legs.map(({p,run,wins,n,x,result})=>'<div class=trial><b>'+esc(p.n)+' · '+esc(p.game)+'</b> '+types[p.t]+' '+desc(p)+' ('+od(p)+')<br><small>Before kickoff · '+run+' straight · '+wins+'/'+n+' hits &nbsp; → &nbsp; '+result+(Number.isFinite(x)?' · '+x+' ('+signed(margin(p,x))+')':'')+'</small></div>').join('')+'</details>').join('')
+}
+
+</script><script src="stats.js?v=9"></script><script>switchView(true);chooseMetric();loadWeek();syncOdds();dbInfo();setInterval(dbInfo,30000);setInterval(syncOdds,300000);setInterval(()=>{if(consensus&&Date.now()-consensus.ts*1000>=1800000){consensus=null;syncOdds()}filterStats(false);if(statsOpen&&feed.some(r=>Date.parse(r.g.date)<=Date.now()))buildStats();if(games.some(g=>Date.parse(g.date)<=Date.now()&&Date.parse(g.date)>Date.now()-61000))render()},60000)
+</script>
